@@ -60,6 +60,8 @@ jobs:
         run: pnpm run package:desktop:win:x64:unsigned -- --check
 
       - name: Build Windows installer
+        env:
+          CL: /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
         run: pnpm run package:desktop:win:x64:unsigned
 
       - name: List artifacts and free disk
